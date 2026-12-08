@@ -3,8 +3,8 @@
 import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ENTITIES, ATTRIBUTES, DAILY_POOL, NEW_DRAW_START } from "../src/data/entities.js";
-import { getBonusDraws } from "../src/data/bonusDraw.js";
+import { ENTITIES, ATTRIBUTES, DAILY_POOL } from "../src/data/entities.js";
+import { BONUS_DRAW_START, getBonusDraws } from "../src/data/bonusDraw.js";
 import { PICTURES } from "../src/data/zoom.js";
 import { EMOJIS } from "../src/data/emojis.js";
 import { CITATIONS } from "../src/data/citations.js";
@@ -122,7 +122,7 @@ if (noCitation.length) warnings.push(`Sans citation : ${noCitation.join(", ")}`)
 const drawErrors = [];
 const previous = {};
 for (let i = 0; i < 365; i++) {
-  const day = new Date(NEW_DRAW_START.getFullYear(), NEW_DRAW_START.getMonth(), NEW_DRAW_START.getDate() + i);
+  const day = new Date(BONUS_DRAW_START.getFullYear(), BONUS_DRAW_START.getMonth(), BONUS_DRAW_START.getDate() + i);
   const { target, zoom, emoji, citation } = getBonusDraws(day);
   const picks = { zoom: zoom?.entityId, emoji: emoji?.entityId, citation: citation?.entityId };
   const label = `Tirage du ${day.toLocaleDateString("fr-FR")}`;

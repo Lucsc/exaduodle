@@ -1,4 +1,4 @@
-import { ENTITIES, NEW_DRAW_START, getDailyEntity } from "./entities.js";
+import { ENTITIES, getDailyEntity } from "./entities.js";
 import { buildZoomChallenge, createLegacyZoomChallenge, getZoomCandidates } from "./zoom.js";
 import {
   buildEmojiChallenge,
@@ -17,8 +17,11 @@ import { createDayRandom, createRandom, getDaySeed, getLocalDayNumber } from "..
 // de suite, et aucun cycle repérable (« tous les 6 jours, c'est X »).
 //
 // Tout dépend seulement de la date : même tirage pour tout le monde.
-// Avant NEW_DRAW_START, le zoom et les emojis gardent l'ancienne formule pour
-// que les défis déjà joués ne changent pas.
+
+// Jour où ce tirage remplace l'ancienne formule du zoom et des emojis. Avant,
+// on garde l'ancienne pour ne pas changer des défis déjà joués : à mettre au
+// LENDEMAIN de la mise en ligne (si on déploie le 10, mettre le 11).
+export const BONUS_DRAW_START = new Date(2026, 11, 9); // 9 décembre 2026
 
 const ZOOM_SALT = 0x2f00d;
 const EMOJI_SALT = 0xe3071;
@@ -29,7 +32,7 @@ const EMOJI_CANDIDATES = getEmojiCandidates(ENTITIES);
 const CITATION_CANDIDATES = getCitationCandidates(ENTITIES);
 
 const START_DAY = getLocalDayNumber(CITATION_START);
-const NEW_DRAW_DAY = getLocalDayNumber(NEW_DRAW_START);
+const BONUS_DRAW_DAY = getLocalDayNumber(BONUS_DRAW_START);
 
 function createTallies() {
   const tally = () => ({ counts: new Map(), previousId: null });
@@ -56,7 +59,7 @@ function pickLeastShown(candidates, excludedIds, tally, random) {
 
 function drawDay(date, tallies) {
   const target = getDailyEntity(date);
-  const legacy = getLocalDayNumber(date) < NEW_DRAW_DAY;
+  const legacy = getLocalDayNumber(date) < BONUS_DRAW_DAY;
 
   let zoom;
   if (legacy) {

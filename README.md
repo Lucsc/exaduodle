@@ -37,7 +37,7 @@ Le jour change à **minuit heure locale**.
 
 ## Comment les défis bonus sont tirés
 
-`getBonusDraws()` (`src/data/bonusDraw.js`) rejoue les jours depuis le 8 décembre 2026 et compte, pour chaque bonus (zoom, emojis, citation), combien de fois chacun est passé. Chaque jour, on tire au hasard l'un des moins passés, sans reprendre celui de la veille ni quelqu'un déjà pris ce jour-là. Tout le monde passe donc autant, jamais deux jours de suite, et sans cycle repérable. Le résultat ne dépend que de la date : même tirage pour tout le monde.
+`getBonusDraws()` (`src/data/bonusDraw.js`) rejoue les jours depuis le 8 décembre 2026 et compte, pour chaque bonus (zoom, emojis, citation), combien de fois chacun est passé. Chaque jour, on tire au hasard l'un des moins passés, sans reprendre celui de la veille ni quelqu'un déjà pris ce jour-là. Tout le monde passe donc autant, jamais deux jours de suite, et sans cycle repérable. Le résultat ne dépend que de la date : même tirage pour tout le monde. Avant `BONUS_DRAW_START`, le zoom et les emojis gardent l'ancienne formule (qui faisait revenir la même personne tous les 6 ou 17 jours) pour ne pas changer des défis déjà joués.
 `npm run check:data` simule un an de tirages et échoue si deux défis du même jour tombent sur la même personne, ou si quelqu'un revient deux jours de suite.
 
 ## Défi « Qui a dit ça ? »

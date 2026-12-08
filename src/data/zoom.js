@@ -299,7 +299,7 @@ export function buildZoomChallenge(entityId, variationIndex, random) {
 }
 
 /**
- * Ancienne formule, gardée seulement pour les jours d'avant NEW_DRAW_START
+ * Ancienne formule, gardée seulement pour les jours d'avant BONUS_DRAW_START
  * (pour que les défis déjà joués ne changent pas). Elle faisait revenir la
  * même personne tous les 6 jours environ : ne plus l'utiliser.
  */
