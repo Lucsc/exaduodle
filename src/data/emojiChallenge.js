@@ -31,7 +31,23 @@ export function getEmojiCandidates(entities) {
   );
 }
 
-export function createRandomEmojiChallenge(entities, excludedIds = [], date = new Date()) {
+/** Défi emojis pour un collègue donné (le choix du collègue se fait dans bonusDraw.js). */
+export function buildEmojiChallenge(entityId) {
+  const emojiData = EMOJIS.find((emoji) => emoji.id === entityId);
+  if (!emojiData) return null;
+
+  const emojiSequence = buildEmojiSequence(emojiData);
+  if (emojiSequence.length === 0) return null;
+
+  return { entityId, emojiSequence };
+}
+
+/**
+ * Ancienne formule, gardée seulement pour les jours d'avant NEW_DRAW_START
+ * (pour que les défis déjà joués ne changent pas). Elle faisait revenir la
+ * même personne tous les 17 jours environ : ne plus l'utiliser.
+ */
+export function createLegacyEmojiChallenge(entities, excludedIds = [], date = new Date()) {
   const availableCandidates = getEmojiCandidates(entities).filter(
     (entity) => !excludedIds.includes(entity.id)
   );

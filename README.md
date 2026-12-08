@@ -35,10 +35,15 @@ npm run dev          # http://localhost:5173/exaduodle/
 `getDailyEntity()` (`src/data/entities.js`) : à chaque « cycle », les collègues non `secret` sont mélangés avec une graine fixe, puis on en prend un par jour. Chacun passe une fois par cycle, jamais deux jours de suite, et l'ordre n'est plus prévisible (avant, c'était l'ordre de la liste).
 Le jour change à **minuit heure locale**.
 
+## Comment les défis bonus sont tirés
+
+`getBonusDraws()` (`src/data/bonusDraw.js`) rejoue les jours depuis le 8 décembre 2026 et compte, pour chaque bonus (zoom, emojis, citation), combien de fois chacun est passé. Chaque jour, on tire au hasard l'un des moins passés, sans reprendre celui de la veille ni quelqu'un déjà pris ce jour-là. Tout le monde passe donc autant, jamais deux jours de suite, et sans cycle repérable. Le résultat ne dépend que de la date : même tirage pour tout le monde.
+`npm run check:data` simule un an de tirages et échoue si deux défis du même jour tombent sur la même personne, ou si quelqu'un revient deux jours de suite.
+
 ## Défi « Qui a dit ça ? »
 
-Une citation Teams par jour (`src/data/citationChallenge.js`), 5 essais. Chaque erreur débloque un indice : équipe, poste, année d'arrivée, puis initiale. À la fin, la carte révèle l'auteur, la date et la conversation.
-Le tirage passe par tous les collègues qui ont des citations avant de revenir au premier, et chacun avance d'une citation à chaque passage : une phrase ne revient qu'après toutes les autres de la même personne.
+Une citation Teams par jour (`src/data/citationChallenge.js`), 5 essais. Chaque erreur débloque un indice : équipe, poste, année d'arrivée, puis initiale. Les indices débloqués restent cachés tant qu'on ne clique pas dessus. À la fin, la carte révèle l'auteur, la date et la conversation.
+Chaque collègue avance d'une citation à chaque passage : une phrase ne revient qu'après toutes les autres de la même personne. De même, le zoom passe à la photo suivante du collègue.
 
 ## Idées en attente
 

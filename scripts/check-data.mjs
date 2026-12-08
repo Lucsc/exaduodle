@@ -3,7 +3,8 @@
 import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ENTITIES, ATTRIBUTES, DAILY_POOL } from "../src/data/entities.js";
+import { ENTITIES, ATTRIBUTES, DAILY_POOL, NEW_DRAW_START } from "../src/data/entities.js";
+import { getBonusDraws } from "../src/data/bonusDraw.js";
 import { PICTURES } from "../src/data/zoom.js";
 import { EMOJIS } from "../src/data/emojis.js";
 import { CITATIONS } from "../src/data/citations.js";
@@ -114,6 +115,27 @@ const noCitation = missing(new Set(CITATIONS.filter((c) => c.citations?.length).
 if (noZoom.length) warnings.push(`Sans photo pour le défi zoom : ${noZoom.join(", ")}`);
 if (noEmoji.length) warnings.push(`Sans emojis : ${noEmoji.join(", ")}`);
 if (noCitation.length) warnings.push(`Sans citation : ${noCitation.join(", ")}`);
+
+// ── Tirages : on simule un an de défis ───────────────────────────────────────
+// Chaque jour, quatre personnes différentes (réponse + 3 bonus), et jamais la
+// même personne deux jours de suite sur un même bonus.
+const drawErrors = [];
+const previous = {};
+for (let i = 0; i < 365; i++) {
+  const day = new Date(NEW_DRAW_START.getFullYear(), NEW_DRAW_START.getMonth(), NEW_DRAW_START.getDate() + i);
+  const { target, zoom, emoji, citation } = getBonusDraws(day);
+  const picks = { zoom: zoom?.entityId, emoji: emoji?.entityId, citation: citation?.entityId };
+  const label = `Tirage du ${day.toLocaleDateString("fr-FR")}`;
+  const ids = [target.id, ...Object.values(picks)].filter((id) => id != null);
+  if (new Set(ids).size !== ids.length) drawErrors.push(`${label} : deux défis tombent sur la même personne`);
+  for (const [bonus, id] of Object.entries(picks)) {
+    if (id == null) drawErrors.push(`${label} : pas de défi ${bonus}`);
+    else if (id === previous[bonus]) drawErrors.push(`${label} : même personne que la veille (${bonus})`);
+    previous[bonus] = id;
+  }
+}
+errors.push(...drawErrors.slice(0, 5));
+if (drawErrors.length > 5) errors.push(`… et ${drawErrors.length - 5} autre(s) problème(s) de tirage`);
 
 for (const w of warnings) console.log(`⚠️  ${w}`);
 for (const e of errors) console.error(`❌ ${e}`);

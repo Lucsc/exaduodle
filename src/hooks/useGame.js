@@ -8,21 +8,18 @@ import {
   getDailyEntity,
   searchEntities,
 } from "../data/entities";
-import {
-  createRandomZoomChallenge,
-  isZoomChallengeValid,
-} from "../data/zoom";
-import {
-  createRandomEmojiChallenge,
-  isEmojiChallengeValid,
-  repairEmojiChallenge,
-} from "../data/emojiChallenge";
+import { isZoomChallengeValid } from "../data/zoom";
+import { isEmojiChallengeValid, repairEmojiChallenge } from "../data/emojiChallenge";
 import {
   CITATION_MAX_GUESSES,
-  createCitationChallenge,
   isCitationChallengeValid,
   refreshCitationChallenge,
 } from "../data/citationChallenge";
+import {
+  createCitationChallenge,
+  createEmojiChallenge,
+  createZoomChallenge,
+} from "../data/bonusDraw";
 import { getLocalDateKey, getPuzzleNumber, getYesterday } from "../utils/daily";
 import { loadStats, recordResult } from "../utils/stats";
 
@@ -53,7 +50,7 @@ function createInitialState(savedState, target) {
   );
   const zoomChallenge = hasValidSavedZoomChallenge
     ? savedState.zoomChallenge
-    : createRandomZoomChallenge(ENTITIES, [target.id]);
+    : createZoomChallenge([target.id]);
 
   // Chaque défi bonus vise un collègue différent.
   const hasValidSavedEmojiChallenge = isEmojiChallengeValid(
@@ -62,7 +59,7 @@ function createInitialState(savedState, target) {
   );
   const emojiChallenge = hasValidSavedEmojiChallenge
     ? repairEmojiChallenge(savedState.emojiChallenge)
-    : createRandomEmojiChallenge(ENTITIES, [target.id, zoomChallenge?.entityId]);
+    : createEmojiChallenge([target.id, zoomChallenge?.entityId]);
 
   const hasValidSavedCitationChallenge = isCitationChallengeValid(
     savedState?.citationChallenge

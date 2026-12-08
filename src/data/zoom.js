@@ -274,7 +274,36 @@ export function getZoomCandidates(entities) {
     );
 }
 
-export function createRandomZoomChallenge(entities, excludedIds = [], date = new Date()) {
+/**
+ * Défi zoom pour un collègue donné : photo n° variationIndex (on passe à la
+ * suivante à chaque passage), point de départ du zoom tiré avec random().
+ * Le choix du collègue se fait dans bonusDraw.js.
+ */
+export function buildZoomChallenge(entityId, variationIndex, random) {
+    const pictureSet = PICTURES.find((picture) => picture.entityId === entityId);
+    if (!pictureSet || pictureSet.variations.length === 0) {
+        return null;
+    }
+
+    const variation = pictureSet.variations[variationIndex % pictureSet.variations.length];
+    const span = MAX_FOCUS_POINT - MIN_FOCUS_POINT + 1;
+
+    return {
+        entityId,
+        darkSrc: variation.dark,
+        clearSrc: variation.clear,
+        focusX: MIN_FOCUS_POINT + Math.floor(random() * span),
+        focusY: MIN_FOCUS_POINT + Math.floor(random() * span),
+        initialScale: INITIAL_ZOOM_SCALE,
+    };
+}
+
+/**
+ * Ancienne formule, gardée seulement pour les jours d'avant NEW_DRAW_START
+ * (pour que les défis déjà joués ne changent pas). Elle faisait revenir la
+ * même personne tous les 6 jours environ : ne plus l'utiliser.
+ */
+export function createLegacyZoomChallenge(entities, excludedIds = [], date = new Date()) {
     const availableCandidates = getZoomCandidates(entities).filter(
         (entity) => !excludedIds.includes(entity.id)
     );
