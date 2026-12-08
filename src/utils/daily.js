@@ -22,10 +22,13 @@ export function getLocalDayNumber(date = new Date()) {
   );
 }
 
+/**
+ * N° du jour dans l'année (1er janvier = 1). Calculé sur les dates seules :
+ * l'ancienne formule (différence en millisecondes) renvoyait la veille entre
+ * minuit et 1h du matin à l'heure d'été.
+ */
 export function getDayOfYear(date = new Date()) {
-  return Math.floor(
-    (date - new Date(date.getFullYear(), 0, 0)) / MS_PER_DAY
-  );
+  return getLocalDayNumber(date) - getLocalDayNumber(new Date(date.getFullYear(), 0, 0));
 }
 
 /** Numéro du défi affiché dans le partage (#1 le jour du lancement). */
@@ -36,6 +39,15 @@ export function getPuzzleNumber(date = new Date()) {
 /** Graine du jour, identique à l'ancienne formule des défis bonus. */
 export function getDaySeed(date = new Date()) {
   return (date.getFullYear() * 1000 + getDayOfYear(date)) >>> 0;
+}
+
+/**
+ * Générateur du jour pour un tirage donné (salt différent par tirage). Basé sur
+ * le n° du jour, et bien mélangé : deux jours qui se suivent donnent des
+ * tirages sans rapport, donc pas de cycle « tous les N jours ».
+ */
+export function createDayRandom(date, salt) {
+  return createRandom((Math.imul(getLocalDayNumber(date), 0x9e3779b1) ^ salt) >>> 0);
 }
 
 export function lcgNext(s) {
