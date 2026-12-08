@@ -1,104 +1,248 @@
+// Citations pour le défi « Qui a dit ça ? ».
+// Vraies phrases postées sur Teams : des marrantes qui trahissent un peu
+// l'auteur (running gags, passions) et des plus neutres, mélangées.
+// Rien de confidentiel : pas de client, de montant, d'info perso ni de
+// sécurité — le site et le dépôt sont publics. Les phrases sur le boulot ne
+// restent que si elles sont drôles.
+// 90 caractères maximum : au-delà, on garde le passage le plus parlant.
+// « … » marque du texte coupé, « […] » un prénom retiré.
+//
+// date : JJ/MM/AAAA. conversation : nom du groupe ou « Équipe › Canal »,
+// "groupe" pour un groupe sans nom, "privé" pour un 1:1.
+// Affichés une fois le défi terminé : « Sandra, le 19/06/2026 dans « Delivery » ».
+//
+// Plusieurs citations par personne : elles tournent dans l'ordre, une par
+// passage, donc la même phrase ne revient qu'après toutes les autres.
+// Au moins 3 par personne. L'id doit être celui du collègue dans entities.js
+// (vérifié par npm run check:data).
+//
+// Pas assez de messages visibles pour l'instant : Maria, Maxime, Theo,
+// Théresia, Zeineb.
 export const CITATIONS = [
-    {
-        id: 1,
-        name: "Alexandre",
-        citation: "",
-    },
-    {
-        id: 2,
-        name: "Caroline",
-        citation: "",
-    },
-    {
-        id: 3,
-        name: "Didier",
-        citation: "",
-    },
-    {
-        id: 4,
-        name: "Edgar",
-        citation: "",
-    },
-    {
-        id: 5,
-        name: "Grégory",
-        citation: "",
-    },
-    {
-        id: 6,
-        name: "Hervé",
-        citation: "",
-    },
-    {
-        id: 7,
-        name: "Lauryn",
-        citation: "",
-    },
-    {
-        id: 8,
-        name: "Loreleï",
-        citation: "",
-    },
-    {
-        id: 9,
-        name: "Luc",
-        citation: "",
-    },
-    {
-        id: 10,
-        name: "Ludovic",
-        citation: "",
-    },
-    {
-        id: 11,
-        name: "Maria",
-        citation: "",
-    },
-    {
-        id: 12,
-        name: "Maxime",
-        citation: "",
-    },
-    {
-        id: 13,
-        name: "Nathan",
-        citation: "",
-    },
-    {
-        id: 14,
-        name: "Olivier",
-        citation: "",
-    },
-    {
-        id: 15,
-        name: "Sandra",
-        citation: "",
-    },
-    {
-        id: 16,
-        name: "Theo",
-        citation: "",
-    },
-    {
-        id: 17,
-        name: "Théresia",
-        citation: "",
-    },
-    {
-        id: 18,
-        name: "Wassim",
-        citation: "",
-    },
-    {
-        id: 19,
-        name: "Zeineb",
-        citation: "",
-    },
-    {
-        id : 20,
-        name : "Kirby",
-        citation : "",
-    }
+  {
+    id: 1,
+    name: "Alexandre",
+    citations: [
+      { date: "27/11/2026", conversation: "Delivery", text: "c'est le début de la fortune" },
+      { date: "30/10/2026", conversation: "Les techs", text: "si vous cherchez de build ne regardez pas le jeu original mais bien PD2 …" },
+      { date: "13/11/2026", conversation: "Delivery", text: "J'ai corrigé le PB du chat mais vous pouvez pas le voir du coup" },
+      { date: "01/12/2026", conversation: "Équipe Dev", text: "Bravo les guys pour la migration, plus qu'a serrer les fesses en regardant les logs" },
+      { date: "04/11/2026", conversation: "Les techs", text: "Trop style le projet" },
+      { date: "04/11/2026", conversation: "Équipe Dev", text: "j'ai fait du lobbying pour passer les api en dotnet" },
+      { date: "04/12/2026", conversation: "Équipe Dev", text: "l'iA c'est la grande surveillance" },
+      { date: "03/12/2026", conversation: "privé", text: "Y a plein de port de Xbox 360 (trop bien car l'émulateur c'était pas ouf)" },
+      { date: "18/11/2026", conversation: "Delivery", text: "Bientôt vous pourrez parler a mon assistant" },
+      { date: "04/12/2026", conversation: "Équipe Dev", text: "bienvenu dans 1984" },
+    ],
+  },
+  {
+    id: 2,
+    name: "Caroline",
+    citations: [
+      { date: "09/01/2025", conversation: "Exaduo - Community › General", text: "je ne sais pas, je ne suis pas sortie depuis hier matin 8h …" },
+      { date: "07/10/2025", conversation: "Exaduo - Community › General", text: "c'était une chouette journée, merci" },
+      { date: "09/01/2025", conversation: "Exaduo - Community › General", text: "5 cm et tout est à l'arrêt , pas d'école depuis 2 jours" },
+    ],
+  },
+  {
+    id: 3,
+    name: "Didier",
+    citations: [
+      { date: "20/11/2026", conversation: "groupe", text: "tu vas nous crier dessus?" },
+      { date: "28/08/2026", conversation: "EXADUO sauf Edgard", text: "de rien mon bon monsieur" },
+      { date: "13/10/2026", conversation: "privé", text: "mais partez chopé a bouffé sans moi" },
+      { date: "28/08/2026", conversation: "EXADUO sauf Edgard", text: "Tu ne pourras pas dire que tes collègues ne t'appréciaient pas." },
+      { date: "09/10/2026", conversation: "privé", text: "tu es trop mimi" },
+      { date: "01/10/2025", conversation: "Exaduo - Community › General", text: "… merci pour la super journée d'hier, c'était vraiment cool, notamment l'activité !" },
+      { date: "13/10/2026", conversation: "privé", text: "je vais aller acheter a inter rapide" },
+      { date: "08/12/2026", conversation: "groupe", text: "Bonjour tout le monde … Très bonne journée à tous, des bisous." },
+      { date: "02/12/2026", conversation: "privé", text: "j'espere que cela ne t'a pas empecher de suivre la réunion d'équipe" },
+    ],
+  },
+  {
+    id: 4,
+    name: "Edgar",
+    citations: [
+      { date: "27/08/2026", conversation: "Les techs", text: "J'y suis Il fait 50 degrés dans le bar c'est normal ?" },
+      { date: "19/08/2026", conversation: "Les techs", text: "Copilot Explique le contexte de 'brr brr patapim'" },
+      { date: "25/06/2026", conversation: "groupe", text: "Les gars c'est quoi le film ce soir ?" },
+      { date: "27/08/2026", conversation: "Les techs", text: "… on sera trop loin pour psg monaco … un psg le mans qui fait pas trop rever …" },
+      { date: "25/09/2025", conversation: "Exaduo - Community › General", text: "aucune idée mais quand je dis à l'aise c'est surtout éviter chemise etc" },
+      { date: "27/08/2026", conversation: "Les techs", text: "PTDRDRRDRDRRD" },
+      { date: "27/08/2026", conversation: "Les techs", text: "… participer à la cagnotte ou c'est good côté tech ?" },
+      { date: "19/08/2026", conversation: "Les techs", text: "Exaduo Home agent tu préfères moi ou […]" },
+      { date: "27/08/2026", conversation: "Les techs", text: "Dites à […] de ramener la Clim" },
+      { date: "16/09/2025", conversation: "Exaduo - Community › General", text: "… voter pour toutes les entrées/desserts que vous aimez ! Pas votre préféré." },
+      { date: "08/09/2026", conversation: "privé", text: "merci gracias thank you" },
+      { date: "20/10/2025", conversation: "Exaduo - Community › General", text: "… ce petit post concernant l'Award qu'on a recu de la part de HubSpot !" },
+    ],
+  },
+  {
+    id: 5,
+    name: "Grégory",
+    citations: [
+      { date: "29/10/2026", conversation: "Delivery", text: "bon ça va alors, la casse est limitée" },
+      { date: "03/12/2026", conversation: "Delivery", text: "est ce que selon vous les heures de nuit sont dans un vertex parallèle ?" },
+      { date: "29/10/2026", conversation: "privé", text: "si c'est le cas, comme d'hab n'hésite pas à mettre les captures du crime" },
+      { date: "22/10/2026", conversation: "Clem x Devs", text: "Yo ! il est là et il est tout beau (j'espère en tout cas) ça va nous aider" },
+      { date: "17/11/2026", conversation: "Delivery", text: "j'ai dis 1H maxi, mais en vrai, je pense qu'en 30min ça devrait être réglé" },
+      { date: "03/12/2026", conversation: "Delivery", text: "Je vais demander à Cowork … (ça y est, je suis contaminé)" },
+      { date: "29/10/2026", conversation: "privé", text: "ptdr !!! tu m'étonnes" },
+      { date: "30/10/2026", conversation: "privé", text: "excuse de te déranger, est ce que tu aurais 1min pour que je te montre le Asana ?" },
+      { date: "29/10/2026", conversation: "Delivery", text: "c'est pas faux" },
+      { date: "05/10/2026", conversation: "privé", text: "Je te redérange encore 1s" },
+    ],
+  },
+  {
+    id: 6,
+    name: "Hervé",
+    citations: [
+      { date: "17/11/2026", conversation: "Les techs", text: "l'adaptateur hdmi = paid actor" },
+      { date: "19/08/2026", conversation: "Poulet ?", text: "règle des 24h ca reset" },
+      { date: "23/09/2026", conversation: "Poulet ?", text: "Pafait, mardi pro on as soirée ciné, tu peux en ramener" },
+      { date: "19/11/2026", conversation: "Équipe Dev", text: "C'est con j'étais pas en physique pour faire le regard caméra a la the Office …" },
+      { date: "13/11/2026", conversation: "Delivery", text: "Ouai outage mondial je me demande ce qu'y a pt" },
+      { date: "27/11/2026", conversation: "Équipe Dev", text: "Je suis choquebar" },
+      { date: "17/11/2026", conversation: "Les techs", text: "En gros c'était l'exaduo day" },
+      { date: "13/11/2026", conversation: "Delivery", text: "Ouai c'est réparé, mm Claude est tombé ptdr" },
+      { date: "01/12/2026", conversation: "privé", text: "hahaha je supose on attend les autres, je demande" },
+      { date: "13/11/2026", conversation: "Équipe Dev", text: "Je comprends pas pourquoi on est pas sur cursor alors mdr" },
+      { date: "07/10/2026", conversation: "privé", text: "Gros problème sur la 12 commencez sans moi" },
+      { date: "13/11/2026", conversation: "Delivery", text: "Il as cursed tout le monde" },
+    ],
+  },
+  {
+    id: 7,
+    name: "Lauryn",
+    citations: [
+      { date: "09/09/2026", conversation: "POT DE DEPART MARIA & LAURYN", text: "Tu es la dans combien de temps ? Le serveur fait que demander 😭" },
+      { date: "27/08/2026", conversation: "EXADUO sauf Maxime", text: "Vous savez quand […] part ? Désolé je pose la question comme je ne suis pas là" },
+      { date: "15/07/2025", conversation: "Exaduo - Community › General", text: "Je vous propose qu’on partage un petit déjeuner ce jeudi matin 🥐☕ …" },
+      { date: "27/08/2026", conversation: "EXADUO sauf Edgard", text: "Je ne pourrai malheureusement pas être présente ce soir car je suis en vacances 😢" },
+      { date: "08/09/2026", conversation: "POT DE DEPART MARIA & LAURYN", text: "Le pot de départ a été décalé à demain pour arranger plus de monde ." },
+    ],
+  },
+  {
+    id: 8,
+    name: "Loreleï",
+    citations: [
+      { date: "20/11/2026", conversation: "groupe", text: "J'essaierai d'être rapide pour pas faire perdre trop d'argent à la boîte haha" },
+      { date: "23/11/2026", conversation: "privé", text: "Merci c'est trop bien!! et tout fonctionne de mon côté" },
+      { date: "30/10/2026", conversation: "privé", text: "ne t'excuse pas, tu fais au mieux" },
+      { date: "27/11/2026", conversation: "privé", text: "Contente d'arriver à bientôt 38,3 sur Vertex haha" },
+      { date: "02/11/2026", conversation: "privé", text: "Coucou […], j'espère que tu as passé un bon we !" },
+      { date: "19/11/2026", conversation: "privé", text: "Non ne te casse pas la tête, et ce n'est pas à toi d'y réfléchir …" },
+      { date: "27/11/2026", conversation: "privé", text: "… profiiiite et coupe du travail !" },
+      { date: "12/11/2026", conversation: "privé", text: "C'est ce que j'ai cru comprendre ! Courage !" },
+    ],
+  },
+  {
+    id: 9,
+    name: "Luc",
+    citations: [
+      { date: "01/12/2026", conversation: "privé", text: "C'est une paralysie du sommeil cette réunion ou il va se passer un truc ?" },
+      { date: "24/09/2026", conversation: "Poulet ?", text: "… mardi poulet, jeudi poulet, vendredi poulet même, soyons fou aller samedi poulet aussi" },
+      { date: "17/09/2026", conversation: "privé", text: "haha imagine j'ai la réponse et je te la donne pas" },
+      { date: "04/12/2026", conversation: "Équipe Dev", text: "Non on est trop con on risque de tout casser" },
+      { date: "19/08/2026", conversation: "Poulet ?", text: "C'est une quête journalière le poulet" },
+      { date: "27/11/2026", conversation: "Équipe Dev", text: "Rajoute 15 minutes dans t'es temps minimum" },
+      { date: "13/10/2026", conversation: "privé", text: "oh nonnn mdrrr je suis désolé pour vous (j'ai grave un sourire sur le visage)" },
+      { date: "29/07/2026", conversation: "privé", text: "« oui j'ai déjà manger poulet hier je vais pas manger à nouveau » FAIBLE" },
+      { date: "04/12/2026", conversation: "Équipe Dev", text: "Pas du tout il l'a dit on est pas à l'école" },
+      { date: "27/11/2026", conversation: "privé", text: "mdr j'avais oublié de mettre mon temps je voudrais pas énerver le grand patron" },
+      { date: "08/09/2026", conversation: "privé", text: "je donne la solution que contre un poulet" },
+      { date: "27/11/2026", conversation: "privé", text: "C'est pas mon workflow c'est déjà ça" },
+      { date: "03/12/2026", conversation: "privé", text: "Ouais je viens de voir y'a pleins de jeux … j'ai trop de trucs à installer" },
+    ],
+  },
+  {
+    id: 10,
+    name: "Ludovic",
+    citations: [
+      { date: "02/12/2026", conversation: "privé", text: "On se retrouve dans la salle de réunion du haut ?" },
+      { date: "21/10/2026", conversation: "groupe", text: "Je vous laisse monter quand vous avez 2 minutes, sachant que c'est urgent" },
+      { date: "05/11/2026", conversation: "privé", text: "c'est moi qui ai fait une fausse manip ?" },
+      { date: "20/11/2026", conversation: "privé", text: "Mais oui je suis short en délais là" },
+      { date: "12/01/2021", conversation: "Delivery - Dev › General", text: "On refait le site c'est ça ?" },
+      { date: "29/10/2026", conversation: "groupe", text: "C'est bon c'est dans le repo et accessible depuis Claude Code !" },
+      { date: "19/11/2026", conversation: "groupe", text: "Je vous laisse me rejoindre au 1er" },
+      { date: "20/11/2026", conversation: "privé", text: "Non mais s’il faut dire 2h on dit deux heures ça me va" },
+    ],
+  },
+  {
+    id: 13,
+    name: "Nathan",
+    citations: [
+      { date: "21/04/2026", conversation: "Les techs", text: "Vous avez désactivé la sonnette pour pas que je sonne aussi 😂" },
+      { date: "13/01/2026", conversation: "Delivery", text: "ça mérite un Céline DION" },
+      { date: "08/07/2026", conversation: "Delivery", text: "Incroyable le team building 😂😂😂" },
+      { date: "05/01/2026", conversation: "Les techs", text: "Il fait pas que pleuvoir en Bretagne 😂😂" },
+      { date: "31/03/2026", conversation: "Les techs", text: "Tu l'auras pas avant l'an 700" },
+      { date: "18/02/2026", conversation: "Delivery", text: "Demain le petit dej c'est pour moi les gars !!!!!!" },
+      { date: "15/12/2025", conversation: "Delivery", text: "Sinon, tu l'imprimes et tu mets dans un cadre transparent" },
+      { date: "24/06/2026", conversation: "Delivery", text: "ça va faire remonter la boite je pense xD" },
+      { date: "24/07/2026", conversation: "Delivery", text: "J'ai la tète dans les nuages ce matin" },
+      { date: "23/07/2026", conversation: "Delivery", text: "Merci la ligne 13" },
+      { date: "21/04/2026", conversation: "Les techs", text: "C'est normal que le lecteur de badge ne fonctionne plus?" },
+      { date: "24/06/2026", conversation: "Delivery", text: "On va créer une BD xD" },
+      { date: "23/07/2026", conversation: "Delivery", text: "À 2 doigts de rater le train" },
+      { date: "28/05/2026", conversation: "Delivery", text: "Cc, vous allez bien ? Moi j'ai très chaud" },
+    ],
+  },
+  {
+    id: 14,
+    name: "Olivier",
+    citations: [
+      { date: "09/12/2025", conversation: "privé", text: "ok, on a des casques en stock, je check." },
+      { date: "04/01/2024", conversation: "Exaduo - Community › General", text: "Pas de plastique ni de carton … cette année, la carte est 100% dématérialisée !" },
+      { date: "01/03/2024", conversation: "Exaduo - Community › General", text: "OMG on tient le tube de l'été […]" },
+      { date: "23/12/2025", conversation: "privé", text: "Hi […], oui oui dispo maintenant si tu veux. On en a pour 15 min" },
+    ],
+  },
+  {
+    id: 15,
+    name: "Sandra",
+    citations: [
+      { date: "04/12/2026", conversation: "Équipe Dev", text: "On va écrire ça sur les murs de la boite là avant de partir" },
+      { date: "11/09/2026", conversation: "Les techs", text: "vendredi 16h41 = tu peux mettre en prod" },
+      { date: "05/02/2026", conversation: "Delivery", text: "Est-ce que c'est bientôt le week-end ?" },
+      { date: "19/06/2026", conversation: "Delivery", text: "Exaduo se reconvertit dans l'e-sport smash bros" },
+      { date: "19/08/2026", conversation: "Les techs", text: "… que penses tu de faire cuire du poisson au micro-onde dans un openspace ?" },
+      { date: "27/11/2026", conversation: "Équipe Dev", text: "Après c'est moi le sniper de la boite mdrrr" },
+      { date: "04/12/2026", conversation: "Équipe Dev", text: "Nous on est vraiment des bébés" },
+      { date: "11/09/2026", conversation: "Les techs", text: "C'est \"passes de bonnes vacances\" en Japonais" },
+      { date: "26/12/2025", conversation: "Équipe Dev", text: "Bon plus de déploiement pour le restant du mois mdrr" },
+      { date: "15/04/2026", conversation: "Delivery", text: "Faut demander à être financé par les boss pour aller travailler là bas" },
+      { date: "19/06/2026", conversation: "Delivery", text: "J'ai commencé à regarder des tutos Game and watch" },
+      { date: "04/12/2026", conversation: "Équipe Dev", text: "Comment je mets 6min avec des tranches de 15" },
+      { date: "19/06/2026", conversation: "Delivery", text: "Le jour où on battra […] sur Smash" },
+      { date: "04/12/2026", conversation: "Équipe Dev", text: "Vraiment j'ai peur d'écrire ici mdrrr" },
+      { date: "19/08/2026", conversation: "Les techs", text: "Copilot Génère une image \"Un développeur combattant un bug géant dans un bureau futuriste\"" },
+      { date: "12/10/2026", conversation: "Équipe Dev", text: "Helloooo, vous allez bien ? Ca s'est bien passé ?" },
+      { date: "19/08/2026", conversation: "Les techs", text: "Kirby c'est triste, je pleure" },
+    ],
+  },
+  {
+    id: 18,
+    name: "Wassim",
+    citations: [
+      { date: "22/10/2026", conversation: "Delivery", text: "Un pain suisse bien grand bien chaud stp" },
+      { date: "23/09/2026", conversation: "Poulet ?", text: "Malakofu portu de vanvu" },
+      { date: "28/09/2026", conversation: "Les techs", text: "Juste y a soirée ciné ou pas demain soir ?" },
+      { date: "02/11/2026", conversation: "TOC TOC", text: "J’ai fais que ouvrir des boosters ce week end et j’ai eu que d’la merde" },
+      { date: "22/10/2026", conversation: "Delivery", text: "J’ai vu ce que j’ai vu et ça changera pas" },
+      { date: "04/11/2026", conversation: "Delivery", text: "Ouais désolé la 14 est bloqué entre plaisance et Rennes … donc j’aurai un peu de retard" },
+      { date: "23/09/2026", conversation: "Poulet ?", text: "On mange a quelle heure j'ai ps compris" },
+      { date: "17/11/2026", conversation: "Les techs", text: "J’peux avoir un résumé pitier pitier" },
+      { date: "20/10/2026", conversation: "Delivery", text: "Oui mais mais faudrait que tu viennes battre […] a mario kart …" },
+      { date: "29/10/2026", conversation: "Delivery", text: "Non edenred je n’ai pas prévu le cadeau de mes salariés" },
+      { date: "02/09/2026", conversation: "Les techs", text: "Ici elles font la taille de ma main malheureusement" },
+      { date: "20/08/2026", conversation: "Les techs", text: "Kirby Raconte la fois ou kirby était le dernier survivant de super smash bros ultimate" },
+      { date: "30/10/2026", conversation: "Les techs", text: "Moi chaud druide mais quand j’aurai la paie" },
+      { date: "10/11/2026", conversation: "privé", text: "Mon nosferalto a du mal a tenir" },
+      { date: "13/11/2026", conversation: "Delivery", text: "Désolé […] Microsoft est down je pourrais pas t’envoyer ton argent mdrr …" },
+      { date: "24/09/2026", conversation: "Delivery", text: "je viendrais des cours juste pour ca" },
+      { date: "04/11/2026", conversation: "Delivery", text: "Mdrrr le mec qui a plus d’excuse" },
+    ],
+  },
 ];
-
-

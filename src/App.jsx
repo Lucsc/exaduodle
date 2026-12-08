@@ -1,5 +1,7 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useGame } from "./hooks/useGame";
+import { MAX_GUESSES } from "./data/entities";
+import { buildShareText } from "./utils/share";
 import { Header } from "./components/Header";
 import { SearchInput } from "./components/SearchInput";
 import { GuessRow } from "./components/GuessRow";
@@ -10,7 +12,11 @@ import { ZoomChallengePage } from "./components/ZoomChallengeModal";
 import { BonusSelector } from "./components/BonusSelector";
 import { ActionFooter } from "./components/ActionFooter";
 import { EmojiChallengePage } from "./components/EmojiChallengePage";
+import { CitationChallengePage } from "./components/CitationChallengePage";
+import { ShareButton } from "./components/ShareButton";
 import "./App.css";
+
+const isFinished = (status) => status === "won" || status === "lost";
 
 export default function App() {
   const {
@@ -23,6 +29,9 @@ export default function App() {
     handleSubmit,
     submitGuess,
     target,
+    yesterdayTarget,
+    puzzleNumber,
+    stats,
     zoomTarget,
     zoomGuesses,
     zoomStatus,
@@ -43,86 +52,140 @@ export default function App() {
     handleEmojiInputChange,
     handleEmojiSubmit,
     submitEmojiGuess,
+    citationTarget,
+    citationGuesses,
+    citationStatus,
+    citationChallenge,
+    citationRevealedHints,
+    revealCitationHint,
+    citationInput,
+    citationSuggestions,
+    citationError,
+    handleCitationInputChange,
+    handleCitationSubmit,
+    submitCitationGuess,
   } = useGame();
   const [showBonusSelector, setShowBonusSelector] = useState(false);
-  const [isZoomActive, setIsZoomActive] = useState(false);
-  const [isEmojiActive, setIsEmojiActive] = useState(false);
+  const [activePage, setActivePage] = useState(null); // null | "zoom" | "emoji" | "citation"
+  // Statut au chargement : la fenêtre bonus ne s'ouvre automatiquement que si
+  // la partie se termine pendant la visite (pas à chaque rechargement).
+  const [initialGameStatus] = useState(gameStatus);
 
-  const zoomDone = zoomStatus === "won" || zoomStatus === "lost";
-  const emojiDone = emojiStatus === "won" || emojiStatus === "lost";
+  const zoomDone = isFinished(zoomStatus);
+  const hasBonus = !!(zoomChallenge || emojiChallenge || citationChallenge);
+  const allBonusesDone = [zoomStatus, emojiStatus, citationStatus].every(
+    (status) => isFinished(status) || status === "unavailable"
+  );
+
+  const bonusResults = [
+    { key: "zoom", status: zoomStatus, guessCount: zoomGuesses.length },
+    { key: "emoji", status: emojiStatus, guessCount: emojiGuesses.length },
+    { key: "citation", status: citationStatus, guessCount: citationGuesses.length },
+  ];
+
+  const getShareText = () =>
+    buildShareText({ puzzleNumber, guesses, gameStatus, bonuses: bonusResults });
+
+  const openPage = (page) => {
+    setShowBonusSelector(false);
+    setActivePage(page);
+    window.scrollTo(0, 0);
+  };
+  const closePage = () => setActivePage(null);
+  const closeBonusSelector = useCallback(() => setShowBonusSelector(false), []);
 
   // Show bonus selector after main game completes
   useEffect(() => {
-    if (gameStatus !== "playing" && (zoomChallenge || emojiChallenge)) {
+    if (initialGameStatus === "playing" && gameStatus !== "playing" && hasBonus) {
       const timer = setTimeout(() => {
         setShowBonusSelector(true);
       }, 1500);
       return () => clearTimeout(timer);
     }
-  }, [gameStatus, zoomChallenge, emojiChallenge]);
+    return undefined;
+  }, [gameStatus, hasBonus, initialGameStatus]);
 
   // Auto-return from zoom page when completed and show next modal
+  // (no auto-return from emoji / citation pages — user stays until they click back)
   useEffect(() => {
-    if (isZoomActive && zoomDone) {
+    if (activePage === "zoom" && zoomDone) {
       const timer = setTimeout(() => {
-        setIsZoomActive(false);
+        setActivePage(null);
         setShowBonusSelector(true);
       }, 1500);
       return () => clearTimeout(timer);
     }
-  }, [zoomDone, isZoomActive]);
+    return undefined;
+  }, [zoomDone, activePage]);
 
-  // No auto-return from emoji page — user stays until they click back
+  const lastGuessCount = gameStatus === "won" ? guesses.length : undefined;
 
   return (
     <div className="app">
-      {isZoomActive ? (
-        <>
-          <ZoomChallengePage
-            zoomChallenge={zoomChallenge}
-            zoomTarget={zoomTarget}
-            zoomStatus={zoomStatus}
-            zoomGuesses={zoomGuesses}
-            zoomInput={zoomInput}
-            zoomSuggestions={zoomSuggestions}
-            zoomError={zoomError}
-            onZoomInputChange={handleZoomInputChange}
-            onZoomSubmit={handleZoomSubmit}
-            onZoomSelect={submitZoomGuess}
-            onBack={() => setIsZoomActive(false)}
-          />
-        </>
-      ) : isEmojiActive ? (
-        <>
-          <EmojiChallengePage
-            emojiChallenge={emojiChallenge}
-            emojiTarget={emojiTarget}
-            emojiStatus={emojiStatus}
-            emojiGuesses={emojiGuesses}
-            emojiInput={emojiInput}
-            emojiSuggestions={emojiSuggestions}
-            emojiError={emojiError}
-            onEmojiInputChange={handleEmojiInputChange}
-            onEmojiSubmit={handleEmojiSubmit}
-            onEmojiSelect={submitEmojiGuess}
-            onBack={() => setIsEmojiActive(false)}
-          />
-        </>
+      {activePage === "zoom" ? (
+        <ZoomChallengePage
+          zoomChallenge={zoomChallenge}
+          zoomTarget={zoomTarget}
+          zoomStatus={zoomStatus}
+          zoomGuesses={zoomGuesses}
+          zoomInput={zoomInput}
+          zoomSuggestions={zoomSuggestions}
+          zoomError={zoomError}
+          onZoomInputChange={handleZoomInputChange}
+          onZoomSubmit={handleZoomSubmit}
+          onZoomSelect={submitZoomGuess}
+          onBack={closePage}
+        />
+      ) : activePage === "emoji" ? (
+        <EmojiChallengePage
+          emojiChallenge={emojiChallenge}
+          emojiTarget={emojiTarget}
+          emojiStatus={emojiStatus}
+          emojiGuesses={emojiGuesses}
+          emojiInput={emojiInput}
+          emojiSuggestions={emojiSuggestions}
+          emojiError={emojiError}
+          onEmojiInputChange={handleEmojiInputChange}
+          onEmojiSubmit={handleEmojiSubmit}
+          onEmojiSelect={submitEmojiGuess}
+          onBack={closePage}
+        />
+      ) : activePage === "citation" ? (
+        <CitationChallengePage
+          citationChallenge={citationChallenge}
+          citationTarget={citationTarget}
+          citationStatus={citationStatus}
+          citationGuesses={citationGuesses}
+          citationRevealedHints={citationRevealedHints}
+          onRevealHint={revealCitationHint}
+          citationInput={citationInput}
+          citationSuggestions={citationSuggestions}
+          citationError={citationError}
+          onCitationInputChange={handleCitationInputChange}
+          onCitationSubmit={handleCitationSubmit}
+          onCitationSelect={submitCitationGuess}
+          onBack={closePage}
+        />
       ) : (
         <>
-          <Header />
+          <Header stats={stats} highlightGuessCount={lastGuessCount} />
 
           <main className="main">
             <section className="hero">
-              <p className="hero__eyebrow">Défi du jour</p>
+              <p className="hero__eyebrow">Défi du jour · #{puzzleNumber}</p>
               <h1 className="hero__title">
                 Devine ton collègue <br />
                 <span className="hero__accent">Exaduo</span> du jour
               </h1>
+              {yesterdayTarget && (
+                <p className="hero__sub">
+                  Hier, c&apos;était <strong>{yesterdayTarget.name}</strong>
+                </p>
+              )}
             </section>
 
             <div className="section">
-              <ProgressBar current={guesses.length} />
+              <ProgressBar current={guesses.length} max={MAX_GUESSES} />
             </div>
 
             {gameStatus !== "playing" && (
@@ -132,6 +195,7 @@ export default function App() {
                   target={target}
                   guessCount={guesses.length}
                 />
+                <ShareButton getText={getShareText} />
               </div>
             )}
 
@@ -143,9 +207,7 @@ export default function App() {
                   error={error}
                   onInputChange={handleInputChange}
                   onSubmit={handleSubmit}
-                  onSelect={(entity) => {
-                    submitGuess(entity);
-                  }}
+                  onSelect={submitGuess}
                   disabled={gameStatus !== "playing"}
                 />
               </div>
@@ -176,10 +238,15 @@ export default function App() {
 
           {gameStatus !== "playing" && (
             <ActionFooter
-              showZoomButton={!!zoomChallenge && !zoomDone}
-              onSelectZoom={() => setIsZoomActive(true)}
-              showEmojiButton={!!emojiChallenge && !emojiDone}
-              onSelectEmoji={() => setIsEmojiActive(true)}
+              showZoomButton={!!zoomChallenge}
+              onSelectZoom={() => openPage("zoom")}
+              zoomStatus={zoomStatus}
+              showEmojiButton={!!emojiChallenge}
+              onSelectEmoji={() => openPage("emoji")}
+              emojiStatus={emojiStatus}
+              showCitationButton={!!citationChallenge}
+              onSelectCitation={() => openPage("citation")}
+              citationStatus={citationStatus}
               showBackButton={false}
             />
           )}
@@ -195,17 +262,13 @@ export default function App() {
 
       <BonusSelector
         isOpen={showBonusSelector}
-        onClose={() => setShowBonusSelector(false)}
-        showZoom={!!zoomChallenge && !zoomDone}
-        showEmoji={!!emojiChallenge && !emojiDone}
-        onSelectZoom={() => {
-          setShowBonusSelector(false);
-          setIsZoomActive(true);
-        }}
-        onSelectEmoji={() => {
-          setShowBonusSelector(false);
-          setIsEmojiActive(true);
-        }}
+        onClose={closeBonusSelector}
+        allDone={allBonusesDone}
+        getShareText={getShareText}
+        bonuses={bonusResults.map((bonus) => ({
+          ...bonus,
+          onSelect: () => openPage(bonus.key),
+        }))}
       />
     </div>
   );

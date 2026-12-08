@@ -84,7 +84,9 @@
 .emoji-stage__frame {
   position: relative;
   aspect-ratio: 1 / 1;
+  width: 100%;
   max-width: 400px;
+  padding: 16px;
   overflow: hidden;
   border-radius: 24px;
   background:
@@ -102,7 +104,7 @@
 .emoji-stage__emojis {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 12px;
   justify-content: center;
   align-items: center;
 }
@@ -111,8 +113,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 80px;
-  height: 80px;
+  width: min(80px, 18vw);
+  height: min(80px, 18vw);
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.2);

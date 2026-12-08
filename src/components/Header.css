@@ -48,7 +48,15 @@
   letter-spacing: -0.5px;
 }
 
+.header__actions {
+  display: flex;
+  gap: 8px;
+}
+
 .header__info-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -85,6 +93,8 @@
 }
 
 .info-modal {
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
   background: var(--surface);
   border-radius: 16px;
   padding: 28px;
