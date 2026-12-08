@@ -2,7 +2,7 @@ export const EMOJIS = [
     {
         id: 1,
         name: "Alexandre",
-        emojiSimple: ["🎬", "🧜🏻‍♀️", "&#x1F1F5;&#x1F1F9", "💃", "🐟"],
+        emojiSimple: ["🎬", "🧜🏻‍♀️", "🇵🇹", "💃", "🐟"],
         emojiCompliquer: [ "🎮", "✈️"],
     },
     {
@@ -62,7 +62,7 @@ export const EMOJIS = [
     {
         id: 11,
         name: "Maria",
-        emojiSimple: ["&#x1F1F5;&#x1F1F9"],
+        emojiSimple: ["🇵🇹"],
         emojiCompliquer: ["🏋️"],
     },
     {
@@ -86,7 +86,7 @@ export const EMOJIS = [
     {
         id: 15,
         name: "Sandra",
-        emojiSimple: ["&#x1F1F5;&#x1F1F9", "🫰🏻", "💃", "🖌️"],
+        emojiSimple: ["🇵🇹", "🫰🏻", "💃", "🖌️"],
         emojiCompliquer: ["🎮", "🎲"],
     },
     {

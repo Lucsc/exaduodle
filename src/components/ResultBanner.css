@@ -57,3 +57,14 @@
   color: var(--text-muted);
   margin: 0;
 }
+
+.result-banner__sub strong {
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.result-banner__count {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin: 0 0 4px;
+}

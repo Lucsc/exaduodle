@@ -1,3 +1,11 @@
+import {
+  getDayOfYear,
+  getLocalDayNumber,
+  shuffleWithSeed,
+} from "../utils/daily.js";
+
+// secret: true → le collègue peut être proposé comme réponse, mais il n'est
+// jamais tiré comme « collègue du jour » (personnages bonus / private jokes).
 export const ENTITIES = [
   {
     id: 1,
@@ -249,6 +257,7 @@ export const ENTITIES = [
   {
     id: 20,
     name: "Kirby",
+    secret: true,
     size : 155,
     team : "Delivery",
     age :  30,
@@ -262,6 +271,7 @@ export const ENTITIES = [
   {
     id : 21,
     name : "Nunu & Willump",
+    secret: true,
     size : 195,
     team : "Sales",
     age : 20,
@@ -275,6 +285,7 @@ export const ENTITIES = [
   {
     id : 22,
     name : "Ludovier",
+    secret: true,
     size : 200,
     team : "Sales",
     age : 50,
@@ -298,37 +309,101 @@ export const ATTRIBUTES = [
   { key: "role", label: "Poste" },
 ];
 
-const NUMERIC_HINT_KEYS = ["size", "age", "joinYear"];
+export const MAX_GUESSES = 8;
+
+// Attributs pour lesquels on affiche une flèche ↑ / ↓.
+const HINT_KEYS = ["size", "age", "joinYear", "salary"];
+
+// Le salaire est noté en "+" : on compare leur nombre.
+function toComparable(key, value) {
+  if (key === "salary") return String(value).length;
+  return value;
+}
 
 export function formatAttributeValue(key, value) {
   if (key === "size") {
     return `${value} cm`;
   }
 
-  // if (key === "salary") {
-  //   return value.replace(/\+/g, "€");
-  // }
-
   return String(value);
 }
 
 export function compareAttribute(key, guessVal, targetVal) {
-  if (NUMERIC_HINT_KEYS.includes(key)) {
-    if (guessVal === targetVal) {
-      return { status: "correct", hint: null };
-    }
-
-    return { status: "wrong", hint: guessVal > targetVal ? "↓" : "↑" };
+  if (guessVal === targetVal) {
+    return { status: "correct", hint: null };
   }
 
-  return { status: guessVal === targetVal ? "correct" : "wrong", hint: null };
+  if (HINT_KEYS.includes(key)) {
+    const g = toComparable(key, guessVal);
+    const t = toComparable(key, targetVal);
+    return { status: "wrong", hint: g > t ? "↓" : "↑" };
+  }
+
+  return { status: "wrong", hint: null };
 }
 
-export function getDailyEntity() {
-  const today = new Date();
-  const dayOfYear = Math.floor(
-    (today - new Date(today.getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24)
-  );
-  const entityIndex = dayOfYear % (ENTITIES.length - 2);
-  return ENTITIES[entityIndex];
+// ─── Recherche tolérante aux accents ("herve" → Hervé, "lorelei" → Loreleï) ──
+
+export function normalizeName(value) {
+  return String(value)
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+export function findEntityByName(query) {
+  const q = normalizeName(query);
+  if (!q) return null;
+  return ENTITIES.find((entity) => normalizeName(entity.name) === q) || null;
+}
+
+export function searchEntities(query, excludedIds = [], limit = 5) {
+  const q = normalizeName(query);
+  if (!q) return [];
+
+  return ENTITIES.filter((entity) => !excludedIds.includes(entity.id))
+    .map((entity) => ({ entity, index: normalizeName(entity.name).indexOf(q) }))
+    .filter(({ index }) => index !== -1)
+    .sort((a, b) => a.index - b.index || a.entity.name.localeCompare(b.entity.name))
+    .slice(0, limit)
+    .map(({ entity }) => entity);
+}
+
+// ─── Collègue du jour ────────────────────────────────────────────────────────
+
+/** Collègues pouvant être tirés comme réponse du jour. */
+export const DAILY_POOL = ENTITIES.filter((entity) => !entity.secret);
+
+// Jusqu'à cette date, on garde l'ancienne formule (ordre de la liste, un par
+// jour) pour que les défis déjà joués — et « Hier, c'était… » — ne changent pas.
+// À partir de cette date : ordre mélangé à chaque cycle. Tout le monde passe
+// une fois par cycle, mais on ne peut plus deviner le suivant.
+export const NEW_DRAW_START = new Date(2026, 11, 9); // 9 décembre 2026
+const LEGACY_POOL_SIZE = 20;
+
+function getCycleOrder(cycle) {
+  const shuffle = (c) => shuffleWithSeed(DAILY_POOL, 0x45584145 + c * 7919);
+  const order = shuffle(cycle);
+  // Évite d'avoir la même personne deux jours de suite entre deux cycles.
+  if (cycle > 0 && order.length > 2) {
+    const previous = shuffle(cycle - 1);
+    if (order[0].id === previous[previous.length - 1].id) {
+      [order[0], order[1]] = [order[1], order[0]];
+    }
+  }
+  return order;
+}
+
+export function getDailyEntity(date = new Date()) {
+  const startDay = getLocalDayNumber(NEW_DRAW_START);
+  const day = getLocalDayNumber(date);
+
+  if (day < startDay) {
+    return ENTITIES[getDayOfYear(date) % LEGACY_POOL_SIZE];
+  }
+
+  const index = day - startDay;
+  const cycle = Math.floor(index / DAILY_POOL.length);
+  return getCycleOrder(cycle)[index % DAILY_POOL.length];
 }

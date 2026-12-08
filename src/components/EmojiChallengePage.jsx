@@ -1,5 +1,5 @@
 import { SearchInput } from "./SearchInput";
-import { AttributeHeader } from "./AttributeHeader";
+import { EMOJI_MAX_GUESSES } from "../hooks/useGame";
 import { GuessRow } from "./GuessRow";
 import { ActionFooter } from "./ActionFooter";
 import "./EmojiChallengePage.css";
@@ -97,7 +97,8 @@ export function EmojiChallengePage({
             <p className="emoji-modal__eyebrow">Round bonus</p>
             <h2>Emoji Exaduo</h2>
             <p>
-              Devine le collègue avec les emojis. Un nouvel emoji s'affiche à chaque essai.
+              Devine le collègue avec les emojis. Un nouvel emoji s&apos;affiche à chaque essai
+              ({EMOJI_MAX_GUESSES} essais maximum).
             </p>
           </div>
 
@@ -127,9 +128,9 @@ export function EmojiChallengePage({
             <div className="emoji-stage__meta">
               <span>
                 {emojiStatus === "playing"
-                  ? "Emojis révélés peu à peu"
+                  ? `${EMOJI_MAX_GUESSES - emojiGuesses.length} essai${EMOJI_MAX_GUESSES - emojiGuesses.length > 1 ? "s" : ""} restant${EMOJI_MAX_GUESSES - emojiGuesses.length > 1 ? "s" : ""}`
                   : emojiStatus === "won"
-                    ? "Image révélée"
+                    ? "Trouvé !"
                     : `C'était ${emojiTarget.name}`}
               </span>
             </div>
@@ -169,13 +170,13 @@ export function EmojiChallengePage({
 
           {emojiGuesses.length > 0 && (
             <div className="emoji-guesses-section">
-              <AttributeHeader />
               <div className="emoji-guesses-list">
                 {[...emojiGuesses].reverse().map((guess, i) => (
                   <GuessRow
                     key={guess.entity.id}
                     guess={guess}
                     isNew={i === 0}
+                    isCorrect={guess.entity.id === emojiTarget.id}
                   />
                 ))}
               </div>

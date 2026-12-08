@@ -1,17 +1,7 @@
-import { EMOJIS } from "./emojis";
+import { EMOJIS } from "./emojis.js";
+import { getDaySeed, lcgNext } from "../utils/daily.js";
 
 
-function getDaySeed() {
-  const today = new Date();
-  const dayOfYear = Math.floor(
-    (today - new Date(today.getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24)
-  );
-  return (today.getFullYear() * 1000 + dayOfYear) >>> 0;
-}
-
-function lcgNext(s) {
-  return ((s * 1664525 + 1013904223) & 0xffffffff) >>> 0;
-}
 
 /**
  * Build emoji sequence: start with emojiCompliquer, then add emojiSimple at the end
@@ -41,7 +31,7 @@ export function getEmojiCandidates(entities) {
   );
 }
 
-export function createRandomEmojiChallenge(entities, excludedIds = []) {
+export function createRandomEmojiChallenge(entities, excludedIds = [], date = new Date()) {
   const availableCandidates = getEmojiCandidates(entities).filter(
     (entity) => !excludedIds.includes(entity.id)
   );
@@ -50,7 +40,7 @@ export function createRandomEmojiChallenge(entities, excludedIds = []) {
     return null;
   }
 
-  const seed = lcgNext(getDaySeed() * 7);
+  const seed = lcgNext(getDaySeed(date) * 7);
   const target = availableCandidates[seed % availableCandidates.length];
   const emojiData = EMOJIS.find((emoji) => emoji.id === target.id);
   
@@ -67,6 +57,17 @@ export function createRandomEmojiChallenge(entities, excludedIds = []) {
   return {
     entityId: target.id,
     emojiSequence,
+  };
+}
+
+/** Convertit les entités HTML (&#x1F1F5;) sauvegardées par d'anciennes versions en vrais emojis. */
+export function repairEmojiChallenge(challenge) {
+  if (!challenge?.emojiSequence) return challenge;
+  return {
+    ...challenge,
+    emojiSequence: challenge.emojiSequence.map((emoji) =>
+      emoji.replace(/&#x([0-9a-f]+);?/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    ),
   };
 }
 

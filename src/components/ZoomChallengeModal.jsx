@@ -1,5 +1,4 @@
 import { SearchInput } from "./SearchInput";
-import { AttributeHeader } from "./AttributeHeader";
 import { GuessRow } from "./GuessRow";
 import { ActionFooter } from "./ActionFooter";
 import "./ZoomChallengeModal.css";
@@ -131,7 +130,9 @@ export function ZoomChallengePage({
           <div className="zoom-stage__meta">
             <span>
               {zoomStatus === "playing"
-                ? "Image sombre"
+                ? zoomGuesses.length === 0
+                  ? "Image sombre — zoom maximum"
+                  : `Image sombre — ${zoomGuesses.length} essai${zoomGuesses.length > 1 ? "s" : ""}`
                 : zoomStatus === "won"
                   ? "Image révélée"
                   : `C'était ${zoomTarget.name}`}
@@ -156,7 +157,7 @@ export function ZoomChallengePage({
             <h3>{zoomStatus === "won" ? "Trouvé" : "Raté"}</h3>
             <p>
               {zoomStatus === "won"
-                ? `Bien joué, c'était ${zoomTarget.name}.`
+                ? `Bien joué, c'était ${zoomTarget.name} (${zoomGuesses.length} essai${zoomGuesses.length > 1 ? "s" : ""}).`
                 : `L'image correspondait à ${zoomTarget.name}.`}
             </p>
           </div>
@@ -164,13 +165,13 @@ export function ZoomChallengePage({
 
         {zoomGuesses.length > 0 && (
           <div className="zoom-guesses-section">
-            <AttributeHeader />
             <div className="zoom-guesses-list">
               {[...zoomGuesses].reverse().map((guess, i) => (
                 <GuessRow
                   key={guess.entity.id}
                   guess={guess}
                   isNew={i === 0}
+                  isCorrect={guess.entity.id === zoomTarget.id}
                 />
               ))}
             </div>

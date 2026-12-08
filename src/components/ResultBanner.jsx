@@ -1,3 +1,4 @@
+import { Countdown } from "./Countdown";
 import "./ResultBanner.css";
 
 export function ResultBanner({ status, target, guessCount }) {
@@ -6,7 +7,7 @@ export function ResultBanner({ status, target, guessCount }) {
   const won = status === "won";
 
   return (
-    <div className={`result-banner result-banner--${status}`}>
+    <div className={`result-banner result-banner--${status}`} role="status">
       <div className="result-banner__media">
         <img className="result-banner__photo" src={target.photo} alt={target.name} />
       </div>
@@ -16,11 +17,11 @@ export function ResultBanner({ status, target, guessCount }) {
         </h2>
         <p className="result-banner__text">
           {won
-            ? `Tu as trouvé en ${guessCount} essai${guessCount > 1 ? "s" : ""} !`
+            ? `C'était ${target.name}, trouvé en ${guessCount} essai${guessCount > 1 ? "s" : ""} !`
             : `C'était ${target.name}.`}
         </p>
         <p className="result-banner__sub">
-          Reviens demain pour un nouveau défi 🕛
+          <Countdown />
         </p>
       </div>
     </div>

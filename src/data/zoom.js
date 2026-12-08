@@ -1,3 +1,5 @@
+import { getDaySeed, lcgNext } from "../utils/daily.js";
+
 export const PICTURES = [
     {
         entityId: 1,
@@ -248,7 +250,7 @@ export const PICTURES = [
         ],
     },
     {
-        entityId: 20,
+        entityId: 22,
         name: "Ludovier",
         variations: [
             {
@@ -263,17 +265,6 @@ const INITIAL_ZOOM_SCALE = 3;
 const MIN_FOCUS_POINT = 26;
 const MAX_FOCUS_POINT = 82;
 
-function getDaySeed() {
-    const today = new Date();
-    const dayOfYear = Math.floor(
-        (today - new Date(today.getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24)
-    );
-    return (today.getFullYear() * 1000 + dayOfYear) >>> 0;
-}
-
-function lcgNext(s) {
-    return ((s * 1664525 + 1013904223) & 0xffffffff) >>> 0;
-}
 
 export function getZoomCandidates(entities) {
     return entities.filter((entity) =>
@@ -283,7 +274,7 @@ export function getZoomCandidates(entities) {
     );
 }
 
-export function createRandomZoomChallenge(entities, excludedIds = []) {
+export function createRandomZoomChallenge(entities, excludedIds = [], date = new Date()) {
     const availableCandidates = getZoomCandidates(entities).filter(
         (entity) => !excludedIds.includes(entity.id)
     );
@@ -292,7 +283,7 @@ export function createRandomZoomChallenge(entities, excludedIds = []) {
         return null;
     }
 
-    let seed = lcgNext(getDaySeed() * 3);
+    let seed = lcgNext(getDaySeed(date) * 3);
     const target = availableCandidates[seed % availableCandidates.length];
     const pictureSet = PICTURES.find((picture) => picture.entityId === target.id);
     seed = lcgNext(seed);

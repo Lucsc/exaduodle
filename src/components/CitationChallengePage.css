@@ -1,0 +1,141 @@
+.citation-card {
+  position: relative;
+  margin: 0 auto;
+  max-width: 560px;
+  padding: 36px 32px 24px;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(249, 115, 22, 0.22), transparent 35%),
+    radial-gradient(circle at 85% 10%, rgba(26, 86, 219, 0.3), transparent 32%),
+    #08152f;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fff;
+  animation: fadeIn 0.4s ease;
+}
+
+.citation-card::before {
+  content: "“";
+  position: absolute;
+  top: -6px;
+  left: 18px;
+  font-family: Georgia, serif;
+  font-size: 5.5rem;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.22);
+}
+
+.citation-card__text {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.6vw, 1.35rem);
+  line-height: 1.55;
+  font-weight: 600;
+  white-space: pre-line;
+}
+
+.citation-card__author {
+  margin-top: 18px;
+  text-align: right;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.citation-card__source {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.85rem;
+}
+
+.citation-card__mystery {
+  letter-spacing: 0.2em;
+}
+
+.citation-hints {
+  list-style: none;
+  margin: 18px auto 0;
+  padding: 0;
+  max-width: 560px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.citation-hint {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 8px;
+  border-radius: 12px;
+  border: 1px dashed var(--border);
+  background: var(--surface);
+  text-align: center;
+}
+
+.citation-hint--unlocked {
+  border-style: solid;
+  border-color: rgba(26, 86, 219, 0.35);
+  background: rgba(26, 86, 219, 0.06);
+  animation: fadeIn 0.3s ease;
+}
+
+/* Indice débloqué mais pas encore regardé : bouton à cliquer. */
+.citation-hint--available {
+  width: 100%;
+  height: 100%;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border-style: solid;
+  border-color: var(--accent, #f97316);
+  background: rgba(249, 115, 22, 0.08);
+  animation: fadeIn 0.3s ease;
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
+}
+
+.citation-hint--available:hover,
+.citation-hint--available:focus-visible {
+  background: rgba(249, 115, 22, 0.16);
+  transform: translateY(-1px);
+}
+
+.citation-hint--available .citation-hint__value {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent, #f97316);
+}
+
+.citation-hint__label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.citation-hint__value {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.citation-hint:not(.citation-hint--unlocked) .citation-hint__value {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.citation-meta {
+  justify-content: center;
+  align-items: center;
+  margin-top: 14px;
+}
+
+@media (max-width: 640px) {
+  .citation-card {
+    padding: 30px 20px 20px;
+  }
+
+  .citation-hints {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
