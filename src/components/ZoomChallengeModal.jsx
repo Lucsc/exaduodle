@@ -1,6 +1,5 @@
 import { SearchInput } from "./SearchInput";
 import { GuessRow } from "./GuessRow";
-import { ActionFooter } from "./ActionFooter";
 import "./ZoomChallengeModal.css";
 
 function getImageScale(zoomChallenge, guessCount, status) {
@@ -27,6 +26,7 @@ export function ZoomChallengePage({
   onZoomSubmit,
   onZoomSelect,
   onBack,
+  footer,
 }) {
   if (!zoomChallenge) {
     return (
@@ -179,10 +179,7 @@ export function ZoomChallengePage({
         )}
       </div>
     </main>
-    <ActionFooter 
-      showBackButton={true}
-      onBack={onBack}
-    />
+    {footer}
     </div>
   );
 }

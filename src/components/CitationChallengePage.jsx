@@ -1,6 +1,5 @@
 import { SearchInput } from "./SearchInput";
 import { GuessRow } from "./GuessRow";
-import { ActionFooter } from "./ActionFooter";
 import {
   CITATION_MAX_GUESSES,
   formatCitationSource,
@@ -27,6 +26,7 @@ export function CitationChallengePage({
   onCitationSelect,
   onRevealHint,
   onBack,
+  footer,
 }) {
   const header = (
     <header className="emoji-page__header">
@@ -183,7 +183,7 @@ export function CitationChallengePage({
         </div>
       </main>
 
-      <ActionFooter showBackButton={true} onBack={onBack} />
+      {footer}
     </div>
   );
 }
