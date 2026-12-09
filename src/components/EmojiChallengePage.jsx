@@ -1,7 +1,6 @@
 import { SearchInput } from "./SearchInput";
 import { EMOJI_MAX_GUESSES } from "../hooks/useGame";
 import { GuessRow } from "./GuessRow";
-import { ActionFooter } from "./ActionFooter";
 import "./EmojiChallengePage.css";
 
 export function EmojiChallengePage({
@@ -16,6 +15,7 @@ export function EmojiChallengePage({
   onEmojiSubmit,
   onEmojiSelect,
   onBack,
+  footer,
 }) {
   if (!emojiChallenge) {
     return (
@@ -185,10 +185,7 @@ export function EmojiChallengePage({
         </div>
       </main>
 
-      <ActionFooter 
-        showBackButton={true}
-        onBack={onBack}
-      />
+      {footer}
     </div>
   );
 }

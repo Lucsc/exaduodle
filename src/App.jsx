@@ -67,6 +67,9 @@ export default function App() {
   } = useGame();
   const [showBonusSelector, setShowBonusSelector] = useState(false);
   const [activePage, setActivePage] = useState(null); // null | "zoom" | "emoji" | "citation"
+  // Statut du défi au moment où on ouvre sa page : la fenêtre des défis ne
+  // s'ouvre que si on le termine pendant cette visite.
+  const [pageStartStatus, setPageStartStatus] = useState(null);
   // Statut au chargement : la fenêtre bonus ne s'ouvre automatiquement que si
   // la partie se termine pendant la visite (pas à chaque rechargement).
   const [initialGameStatus] = useState(gameStatus);
@@ -86,13 +89,35 @@ export default function App() {
   const getShareText = () =>
     buildShareText({ puzzleNumber, guesses, gameStatus, bonuses: bonusResults });
 
+  const bonusStatus = { zoom: zoomStatus, emoji: emojiStatus, citation: citationStatus };
+  const activeStatus = activePage ? bonusStatus[activePage] : null;
+
   const openPage = (page) => {
     setShowBonusSelector(false);
+    setPageStartStatus(bonusStatus[page]);
     setActivePage(page);
     window.scrollTo(0, 0);
   };
   const closePage = () => setActivePage(null);
   const closeBonusSelector = useCallback(() => setShowBonusSelector(false), []);
+
+  // Bas de page : les autres jeux du jour (✓ / ✗ quand ils sont faits), plus
+  // le retour au jeu principal quand on est sur un défi bonus.
+  const renderFooter = (currentPage) => (
+    <ActionFooter
+      showZoomButton={!!zoomChallenge && currentPage !== "zoom"}
+      onSelectZoom={() => openPage("zoom")}
+      zoomStatus={zoomStatus}
+      showEmojiButton={!!emojiChallenge && currentPage !== "emoji"}
+      onSelectEmoji={() => openPage("emoji")}
+      emojiStatus={emojiStatus}
+      showCitationButton={!!citationChallenge && currentPage !== "citation"}
+      onSelectCitation={() => openPage("citation")}
+      citationStatus={citationStatus}
+      showBackButton={currentPage !== null}
+      onBack={closePage}
+    />
+  );
 
   // Show bonus selector after main game completes
   useEffect(() => {
@@ -106,7 +131,6 @@ export default function App() {
   }, [gameStatus, hasBonus, initialGameStatus]);
 
   // Auto-return from zoom page when completed and show next modal
-  // (no auto-return from emoji / citation pages — user stays until they click back)
   useEffect(() => {
     if (activePage === "zoom" && zoomDone) {
       const timer = setTimeout(() => {
@@ -117,6 +141,17 @@ export default function App() {
     }
     return undefined;
   }, [zoomDone, activePage]);
+
+  // Emojis et citation : on reste sur la page pour voir le résultat (photo,
+  // auteur de la citation…) et la fenêtre des défis s'ouvre par-dessus.
+  useEffect(() => {
+    const isEmojiOrCitation = activePage === "emoji" || activePage === "citation";
+    if (isEmojiOrCitation && pageStartStatus === "playing" && isFinished(activeStatus)) {
+      const timer = setTimeout(() => setShowBonusSelector(true), 1500);
+      return () => clearTimeout(timer);
+    }
+    return undefined;
+  }, [activePage, activeStatus, pageStartStatus]);
 
   const lastGuessCount = gameStatus === "won" ? guesses.length : undefined;
 
@@ -135,6 +170,7 @@ export default function App() {
           onZoomSubmit={handleZoomSubmit}
           onZoomSelect={submitZoomGuess}
           onBack={closePage}
+          footer={renderFooter("zoom")}
         />
       ) : activePage === "emoji" ? (
         <EmojiChallengePage
@@ -149,6 +185,7 @@ export default function App() {
           onEmojiSubmit={handleEmojiSubmit}
           onEmojiSelect={submitEmojiGuess}
           onBack={closePage}
+          footer={renderFooter("emoji")}
         />
       ) : activePage === "citation" ? (
         <CitationChallengePage
@@ -165,6 +202,7 @@ export default function App() {
           onCitationSubmit={handleCitationSubmit}
           onCitationSelect={submitCitationGuess}
           onBack={closePage}
+          footer={renderFooter("citation")}
         />
       ) : (
         <>
@@ -236,20 +274,7 @@ export default function App() {
             )}
           </main>
 
-          {gameStatus !== "playing" && (
-            <ActionFooter
-              showZoomButton={!!zoomChallenge}
-              onSelectZoom={() => openPage("zoom")}
-              zoomStatus={zoomStatus}
-              showEmojiButton={!!emojiChallenge}
-              onSelectEmoji={() => openPage("emoji")}
-              emojiStatus={emojiStatus}
-              showCitationButton={!!citationChallenge}
-              onSelectCitation={() => openPage("citation")}
-              citationStatus={citationStatus}
-              showBackButton={false}
-            />
-          )}
+          {gameStatus !== "playing" && renderFooter(null)}
 
           <footer className="footer">
             <span>Exaduodle — Un défi quotidien par </span>
